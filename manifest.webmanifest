@@ -1,0 +1,7 @@
+{
+  "name": "Kazı Treni: Maden Oyunu", "short_name": "Kazı Treni",
+  "description": "Testereli vagonlarla madeni kaz, vagonları birleştir, rayı genişlet.",
+  "start_url": "./", "scope": "./", "display": "standalone", "orientation": "portrait",
+  "background_color": "#2f6f8f", "theme_color": "#2f6f8f", "lang": "tr",
+  "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }, { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }]
+}
