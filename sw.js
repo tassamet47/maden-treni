@@ -1,4 +1,4 @@
-const CACHE='maden-treni-v6';
+const CACHE='maden-treni-v7';
 const FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','lib/three.module.min.js',...['gorsel','veri','yol','kural','meta','model','sahne','ses','oyun'].map(x=>'js/'+x+'.js?v=5')];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('maden-treni-')&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
