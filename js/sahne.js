@@ -1,6 +1,6 @@
 // Çizim: kuralların durumunu üç boyutlu sahneye döker. Kamera sakin: ölü bölge, yumuşak takip, sarsıntı yok.
-import * as T from 'three'; import { Hat, PBR, Su, Parcacik, TUR as PT, mat as genis, TEL } from './gorsel.js?v=5';
-import * as M from './model.js?v=5'; import { ARA } from './kural.js?v=5'; import { VAGR, DUMAN, bolge } from './veri.js?v=5';
+import * as T from 'three'; import { Hat, PBR, Su, Parcacik, TUR as PT, mat as genis, TEL } from './gorsel.js?v=6';
+import * as M from './model.js?v=6'; import { ARA } from './kural.js?v=6'; import { VAGR, DUMAN, bolge } from './veri.js?v=6';
 const V = new T.Vector3(), Q = new T.Quaternion(), E = new T.Euler(), O = new T.Vector3(), M4 = new T.Matrix4(), C = new T.Color(), C2 = new T.Color(), SF = new T.Matrix4().makeScale(0, 0, 0), BIR = new T.Vector3(1, 1, 1);
 let byr, bx = 0, bz = 0, bt = 0, isr, isH = null; export const isaretle = h => { isH = h; };
 let rd, sc, cam, sun, hat, prt, dun, B = {}, K0, zem, cim, ray, trv, su, tren = {}, uc, nug, taslar, ist, cizgi, pat, kos, met, dn = 0, tg = new T.Vector3(), tv = new T.Vector3(), uz = 27, W0 = 1, H0 = 1, sars = new Map(), dog = new Map(), rk = -1, yo = 0, PK, nums = [], dumT = 0, gece, eskiSe; export let sakin = 0; export const sakinSec = x => { sakin = x; }; export const kam = () => cam;
