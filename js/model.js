@@ -1,6 +1,6 @@
 // Bütün modeller kodla çizilir: bloklar, tren, istasyon, köstebekler, müze parçaları ve düğme simgeleri.
-import * as T from 'three'; import { PBR, fxEkle, malzemeler, mat, TEL } from './gorsel.js?v=3';
-import { bolge, VAGR, BOYA, PATRON, SANDIK, PAS_N } from './veri.js?v=3';
+import * as T from 'three'; import { PBR, fxEkle, malzemeler, mat, TEL } from './gorsel.js?v=4';
+import { bolge, VAGR, BOYA, PATRON, SANDIK, PAS_N } from './veri.js?v=4';
 const C = new T.Color(), PI = Math.PI;
 malzemeler({ '#ffc928 #ffc21a': [.28, .6, 0], '#c9d2de #aeb8c6': [.3, .8, 0], '#7fe9ff': [.15, 0, .35], '#ff6b1f': [.4, 0, 1.1], '#fff3b8': [.4, 0, .9], '#12151d': [.2, 0, 0] });
 export function yuvar(w, h, d, r = .12) { const g = new T.BoxGeometry(w, h, d, 3, 3, 3), p = g.attributes.position, n = g.attributes.normal, H = [w / 2, h / 2, d / 2]; for (let i = 0; i < p.count; i++) { const v = [p.getX(i), p.getY(i), p.getZ(i)], q = v.map((x, k) => { const a = H[k] - r; return Math.abs(x) > H[k] - 1e-4 ? Math.sign(x) * a : Math.sign(x) * a; }), e = v.map((x, k) => Math.abs(Math.abs(x) - H[k]) < 1e-4 ? Math.sign(x) : 0), L = Math.hypot(...e) || 1; p.setXYZ(i, ...q.map((x, k) => x + e[k] / L * r)); n.setXYZ(i, ...e.map(x => x / L)); } return g; }
