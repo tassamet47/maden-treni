@@ -1,6 +1,6 @@
 // Çizim: kuralların durumunu üç boyutlu sahneye döker. Kamera sakin: ölü bölge, yumuşak takip, sarsıntı yok.
-import * as T from 'three'; import { Hat, PBR, Su, Parcacik, TUR as PT, mat as genis, TEL } from './gorsel.js?v=4';
-import * as M from './model.js?v=4'; import { ARA } from './kural.js?v=4'; import { VAGR, DUMAN, bolge } from './veri.js?v=4';
+import * as T from 'three'; import { Hat, PBR, Su, Parcacik, TUR as PT, mat as genis, TEL } from './gorsel.js?v=5';
+import * as M from './model.js?v=5'; import { ARA } from './kural.js?v=5'; import { VAGR, DUMAN, bolge } from './veri.js?v=5';
 const V = new T.Vector3(), Q = new T.Quaternion(), E = new T.Euler(), O = new T.Vector3(), M4 = new T.Matrix4(), C = new T.Color(), C2 = new T.Color(), SF = new T.Matrix4().makeScale(0, 0, 0), BIR = new T.Vector3(1, 1, 1);
 let byr, bx = 0, bz = 0, bt = 0, isr, isH = null; export const isaretle = h => { isH = h; };
 let rd, sc, cam, sun, hat, prt, dun, B = {}, K0, zem, cim, ray, trv, su, tren = {}, uc, nug, taslar, ist, cizgi, pat, kos, met, dn = 0, tg = new T.Vector3(), tv = new T.Vector3(), uz = 27, W0 = 1, H0 = 1, sars = new Map(), dog = new Map(), rk = -1, yo = 0, PK, nums = [], dumT = 0, gece, eskiSe; export let sakin = 0; export const sakinSec = x => { sakin = x; }; export const kam = () => cam;
@@ -45,8 +45,8 @@ export function kur(K, S) {
 }
 function patKur(K) { if (pat) { sc.remove(pat); pat.geometry.dispose(); pat = null; } if (!K.pat) return; pat = new T.Mesh(M.bir(M.kostL(K.mod ? 3 + K.patN * 3 : K.b)), M.MAT); pat.castShadow = true; pat.receiveShadow = true; sc.add(pat); }
 // ---- kamera: ray küçükken neredeyse durur, büyüdükçe treni izler
-const uzak = K => { const r = K.R, d = Math.min(26, Math.max(r.x1 - r.x0, r.z1 - r.z0)), dik = cam.aspect < .8 ? Math.max(1.3, Math.min(1.72, .86 / cam.aspect)) : 1; return Math.min(38, 22 + d * .5) * dik; };
-function hedef(K, o) { const r = K.R, cx = (r.x0 + r.x1) / 2, cz = (r.z0 + r.z1) / 2, p = K.Y.pos(K.odak, {}), d = Math.max(r.x1 - r.x0, r.z1 - r.z0) / 2, f = Math.max(.12, Math.min(.97, 1 - 2.6 / d)); return o.set(cx + (p.x - cx) * f, 0, cz + (p.z - cz) * f); }
+const uzak = K => { const r = K.R, d = Math.min(28, Math.max(r.x1 - r.x0, r.z1 - r.z0)), dik = cam.aspect < .8 ? Math.max(1.3, Math.min(1.72, .86 / cam.aspect)) : 1; return Math.min(38, 22 + d * .5) * dik; };
+function hedef(K, o) { const r = K.R, cx = (r.x0 + r.x1) / 2, cz = (r.z0 + r.z1) / 2, p = K.Y.pos(K.odak, {}), d = Math.max(r.x1 - r.x0, r.z1 - r.z0) / 2, f = Math.max(.12, Math.min(.86, 1 - 4 / d)); return o.set(cx + (p.x - cx) * f, 0, cz + (p.z - cz) * f); }
 function kamera(K, dt) { hedef(K, V); const ol = 1.1, dx = V.x - tg.x, dz = V.z - tg.z, d = Math.hypot(dx, dz), k = d > ol ? (d - ol) / d : 0, w = sakin ? 1.3 : 2; for (const [a, e] of [['x', dx * k], ['z', dz * k]]) { tv[a] += (w * w * e - 2 * w * tv[a]) * dt; tg[a] += tv[a] * dt; } uz += (uzak(K) - uz) * Math.min(1, dt * .7); cam.position.set(tg.x + uz * KX, uz * .77, tg.z + uz * KZ); cam.lookAt(tg.x, 0, tg.z); const se = uz * .62 * Math.max(1, cam.aspect * .8), b = Math.ceil(se / 4) * 4; if (eskiSe !== b) { eskiSe = b; const c = sun.shadow.camera; c.left = c.bottom = -b; c.right = c.top = b; c.near = 1; c.far = 120; c.updateProjectionMatrix(); } const ad = b * 2 / sun.shadow.mapSize.x * 8, sx = Math.round(tg.x / ad) * ad, sz = Math.round(tg.z / ad) * ad; sun.position.set(sx - 22, 42, sz + 12); sun.target.position.set(sx, 0, sz); }
 // ---- ray örgüsü
 const RP = new Float32Array(KD * 2 * 4 * 3), RN = new Float32Array(KD * 2 * 4 * 3), RI = new Uint32Array(KD * 2 * 18), p = {};
