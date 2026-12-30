@@ -1,5 +1,5 @@
 // Ekranlar ve oyun döngüsü.
-import * as V from './veri.js?v=1'; import { Kazi, bot, hedefSure, cevre, yer } from './kural.js?v=1'; import * as M from './meta.js?v=1'; import * as G from './sahne.js?v=1'; import * as Z from './ses.js?v=1'; import { ikon } from './model.js?v=1';
+import * as V from './veri.js?v=2'; import { Kazi, bot, hedefSure, cevre, yer } from './kural.js?v=2'; import * as M from './meta.js?v=2'; import * as G from './sahne.js?v=2'; import * as Z from './ses.js?v=2'; import { ikon } from './model.js?v=2';
 const t = V.t, $ = s => document.querySelector(s), W = window, ay = () => M.S.ay, L = (a, b) => V.dil ? b : a; M.yukle();
 V.dilSec(M.S.ay.dil ?? (/^tr/i.test(navigator.language || 'tr') ? 0 : 1)); if (M.S.ay.dil == null && matchMedia('(prefers-reduced-motion:reduce)').matches) M.S.ay.sakin = 1;
 let K, dur = 0, ek = '', son = 0, hudT = 0, yazT = 0, oto = null, once = {}, bas = 0, ds = [], dudT = [], isN = 0, tutT = 0, oS = 0, radT = 0, kapandi = null, sesN = 0, gpB = 0;
@@ -69,7 +69,7 @@ const istK = () => [K.ist.x, K.ist.z, 1.5], dolu = () => K.yuk >= K.kap && !K.M.
 // ---- olaylar
 function olaylar() { const A = K.olay.splice(0); let sat = 0; for (const [o, d] of A) { G.olay(K, o, d, M.S); switch (o) {
     case 'kir': M.say('blok'); Z.cal.kir(K.kombo, K.g.K[d.k][1]); break; case 'topla': Z.cal.topla(K.yuk / K.kap); break; case 'doldu': if (K.t - (once.dol || -9) > 4) { once.dol = K.t; Z.cal.doldu(); } break; case 'sat': sat += d; break;
-    case 'bosalt': M.say('bosalt'); Z.cal.bosalt(); break; case 'genis': M.say('genis'); Z.cal.genis(); break; case 'tur': M.say('tur'); break; case 'kombo': M.say('kombo', d); break;
+    case 'prim': { const [x, y] = G.ekran(K.ist.x, 1.6, K.ist.z); uc(x, y, L('Dolu yük +%25', 'Full load +25%'), 'el'); break; } case 'bosalt': M.say('bosalt'); Z.cal.bosalt(); break; case 'genis': M.say('genis'); Z.cal.genis(); break; case 'tur': M.say('tur'); break; case 'kombo': M.say('kombo', d); break;
     case 'vagon': M.say('vagon'); Z.cal.vagon(); break; case 'yukselt': Z.cal.al(); break; case 'birles': M.say('birles'); if (d > (M.S.say.vagsev || 1)) { M.say('vagsev', d); yeniVagon(d); } Z.cal.birles(); tit(20); break;
     case 'tnt': M.say('tnt'); break; case 'patla': Z.cal.patla(); tit(30); break; case 'esya': M.say('esya'); break;
     case 'elmas': { const n = d.n || 1; M.S.el += n; M.say('elmas', n); Z.cal.elmas(); const [x, y] = G.ekran(d.x, 1.2, d.z); uc(x, y, '+' + n, 'el'); break; }

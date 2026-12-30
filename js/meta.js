@@ -1,5 +1,5 @@
 // Kalıcı ilerleme: kayıt, sayaç, görev, başarım, pas, sandık, yetenek, garaj, müze, etkinlik. Ekran bilmez.
-import * as V from './veri.js?v=1'; import { rng } from './kural.js?v=1';
+import * as V from './veri.js?v=2'; import { rng } from './kural.js?v=2';
 const AD = 'maden-treni-v1', bos = () => ({ v: 1, el: 0, roz: 0, say: {}, yt: {}, esya: { tnt: 1, turbo: 1 }, b: 0, acik: 0, yil: {}, rek: {}, modY: {}, kaz: null, gr: { g: '', G: [], h: '', H: [] }, bas: {}, pas: { xp: 0, no: 1, al: [], al2: [], usta: 0 }, sand: { tahta: 0, demir: 0, altin: 0, seri: 0 }, giris: { g: '', n: 0, al: '' }, cark: '', muze: [], sir: [], gar: { boya: 'kirmizi', duman: 'beyaz', duduk: 'kara', var: ['kirmizi', 'beyaz', 'kara'] }, hik: [], ders: 0, ipu: [], son: 0, gel: 0, etk: { h: 0, n: 0, al: 0 }, dun: {}, ay: { ses: 1, muz: 1, tit: 1, dokun: 0, sakin: 0, kon: 0, yazi: 0, dil: null, sol: 0 }, enS: 0 });
 export let S = bos(); let depo = null; try { depo = globalThis.localStorage || null; } catch { }
 const karis = (a, b) => { for (const k in b) if (b[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) && a[k] && typeof a[k] === 'object' && !Array.isArray(a[k])) karis(a[k], b[k]); else if (b[k] !== undefined) a[k] = b[k]; return a; };

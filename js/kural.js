@@ -1,7 +1,8 @@
 // Oyunun kuralları. Çizim bilmez; olayları `olay` listesine yazar, sahne ve arayüz oradan okur.
-import { bolge, HP, DEG, guc, MOD, ESYA } from './veri.js?v=1';
+import { bolge, HP, DEG, guc, MOD, ESYA } from './veri.js?v=2';
 export const rng = s => { let a = s | 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
 export const TIP = { ALTIN: 6, HAZINE: 7, VARIL: 8, PATRON: 9, ELMAS: 10, FOSIL: 11 }; const sik = (a, x, b) => Math.max(a, Math.min(b, x));
+export const PRIM = 1.25; // tam dolu yükle istasyona giren %25 fazla kazanır
 export const ARA = 1.12; // vagon aralığı
 export const NOTR = { hiz: 1, ivme: 1, kes: 1, uzak: 0, ilk: 0, kap: 1, deg: 1, ucuz: 1, akici: 0, elmas: 1, olay: 1, sure: 1, tnt: 0, varil: 1, hazine: 1 };
 // dikdörtgen ray: 0 üst (+x), 1 sağ (+z), 2 alt (-x), 3 sol (-z)
@@ -77,7 +78,7 @@ export class Kazi {
     // toplama
     const mk = this.et.mik > 0, dol = () => this.yuk >= this.kap; if (this.P.size && !dol()) { const topla = (key, L) => { while (L.length && !dol()) { const p = L[0], al = Math.min(p.n, this.kap - this.yuk), d = p.d * al / p.n; this.yuk += al; this.yukD += d; p.n -= al; p.d -= d; if (p.n <= 0) L.shift(); this.at('topla', { key, k: p.k, n: al }); if (dol()) this.at('doldu'); } if (!L.length) this.P.delete(key); }; if (mk) { for (const [k, L] of this.P) { if (dol()) break; topla(k, L); } } else if (yol > 0) for (let i = 0; i < n + 2; i++) { const p = yer(r, this.vagonS(i)), key = sik(R.z0, Math.round(p.z), R.z1) * W + sik(R.x0, Math.round(p.x), R.x1), L = this.P.get(key); if (L) topla(key, L); } }
     // satış
-    const ic = this.icerde(), dr = this.et.drone > 0 || M.oto; if (this.yuk > 0 && (dr || (ic && (this.v < .4 || B.akici)))) { if (!this.sat) { this.sat = 1; } const h = Math.max(14, this.kap * 1.1) * dt * (this.v > .4 && !dr ? .5 : 1), n0 = Math.min(this.yuk, h), d = this.yukD * n0 / this.yuk; this.yuk -= n0; this.yukD -= d; const g = d * (this.et.cift > 0 ? 2 : 1); this.altin += g; this.toplam += g; this.gelT += g; this.at('sat', g); if (this.yuk < 1e-6) { this.yuk = this.yukD = 0; } } else if (this.sat && !dr && (!ic || !this.yuk)) { this.sat = 0; this.at('bosalt'); if (this.M.sefer && --this.sefer <= 0) return this.son(0); }
+    const ic = this.icerde(), dr = this.et.drone > 0 || M.oto; if (this.yuk > 0 && (dr || (ic && (this.v < .4 || B.akici)))) { if (!this.sat) { this.sat = 1; this.prim = !dr && this.yuk >= this.kap * .97 ? PRIM : 1; if (this.prim > 1) this.at('prim'); } const h = Math.max(14, this.kap * 1.1) * dt * (this.v > .4 && !dr ? .5 : 1), n0 = Math.min(this.yuk, h), d = this.yukD * n0 / this.yuk; this.yuk -= n0; this.yukD -= d; const g = d * (this.et.cift > 0 ? 2 : 1) * (this.prim || 1); this.altin += g; this.toplam += g; this.gelT += g; this.at('sat', g); if (this.yuk < 1e-6) { this.yuk = this.yukD = 0; } } else if (this.sat && !dr && (!ic || !this.yuk)) { this.sat = 0; this.at('bosalt'); if (this.M.sefer && --this.sefer <= 0) return this.son(0); }
     this.gel += (this.gelT / dt - this.gel) * Math.min(1, dt / 40); this.gelT = 0;
     this.patAdim(dt); if (!M.patron && this.mod !== 'hazir' && (this.olT -= dt) < 0) this.surpriz();
     if (this.kos) { if ((this.kos.t -= dt) < 0) { this.kos = null; } }
