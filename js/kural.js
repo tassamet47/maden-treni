@@ -1,5 +1,5 @@
 // Oyunun kuralları. Çizim bilmez; olayları `olay` listesine yazar, sahne ve arayüz oradan okur.
-import { bolge, HP, DEG, guc, MOD, ESYA } from './veri.js?v=2';
+import { bolge, HP, DEG, guc, MOD, ESYA } from './veri.js?v=3';
 export const rng = s => { let a = s | 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
 export const TIP = { ALTIN: 6, HAZINE: 7, VARIL: 8, PATRON: 9, ELMAS: 10, FOSIL: 11 }; const sik = (a, x, b) => Math.max(a, Math.min(b, x));
 export const PRIM = 1.25; // tam dolu yükle istasyona giren %25 fazla kazanır

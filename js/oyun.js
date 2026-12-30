@@ -1,5 +1,5 @@
 // Ekranlar ve oyun döngüsü.
-import * as V from './veri.js?v=2'; import { Kazi, bot, hedefSure, cevre, yer } from './kural.js?v=2'; import * as M from './meta.js?v=2'; import * as G from './sahne.js?v=2'; import * as Z from './ses.js?v=2'; import { ikon } from './model.js?v=2';
+import * as V from './veri.js?v=3'; import { Kazi, bot, hedefSure, cevre, yer } from './kural.js?v=3'; import * as M from './meta.js?v=3'; import * as G from './sahne.js?v=3'; import * as Z from './ses.js?v=3'; import { ikon } from './model.js?v=3';
 const t = V.t, $ = s => document.querySelector(s), W = window, ay = () => M.S.ay, L = (a, b) => V.dil ? b : a; M.yukle();
 V.dilSec(M.S.ay.dil ?? (/^tr/i.test(navigator.language || 'tr') ? 0 : 1)); if (M.S.ay.dil == null && matchMedia('(prefers-reduced-motion:reduce)').matches) M.S.ay.sakin = 1;
 let K, dur = 0, ek = '', son = 0, hudT = 0, yazT = 0, oto = null, once = {}, bas = 0, ds = [], dudT = [], isN = 0, tutT = 0, oS = 0, radT = 0, kapandi = null, sesN = 0, gpB = 0;
